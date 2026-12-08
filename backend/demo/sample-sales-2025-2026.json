@@ -1,0 +1,1145 @@
+{
+  "version": 1,
+  "fileName": "sample-sales-2025-2026.xlsx",
+  "sha256": "2ddc11733776934bf9eff0518456acd67c05892f07525ac64cb1bb87b2b592df",
+  "model": "gemini-flash-latest",
+  "recordedAt": "2026-12-08T10:42:02.496Z",
+  "sheets": {
+    "Sales": {
+      "analysis": {
+        "steps": [
+          {
+            "id": "t1",
+            "tool": "aggregate",
+            "label": "Revenue, Net Profit, Marketing Spend, Net Profit ÷ Revenue (overall)",
+            "state": "end",
+            "summary": "1 total",
+            "ms": 4,
+            "error": false
+          },
+          {
+            "id": "t2",
+            "tool": "time_series",
+            "label": "Revenue by month",
+            "state": "end",
+            "summary": "23 periods",
+            "ms": 2,
+            "error": false
+          },
+          {
+            "id": "t3",
+            "tool": "aggregate",
+            "label": "Revenue, Net Profit, Units Sold, Net Profit ÷ Revenue by Product",
+            "state": "end",
+            "summary": "5 groups",
+            "ms": 2,
+            "error": false
+          },
+          {
+            "id": "t4",
+            "tool": "aggregate",
+            "label": "Revenue, Net Profit, Net Profit ÷ Revenue, Average Customer Rating by Region",
+            "state": "end",
+            "summary": "4 groups",
+            "ms": 2,
+            "error": false
+          },
+          {
+            "id": "t5",
+            "tool": "time_series",
+            "label": "Revenue by quarter",
+            "state": "end",
+            "summary": "8 periods",
+            "ms": 1,
+            "error": false
+          },
+          {
+            "id": "t6",
+            "tool": "propose_chart",
+            "label": "propose_chart",
+            "state": "end",
+            "summary": "Invalid arguments: series: Invalid input: expected string, received null",
+            "ms": 1,
+            "error": true
+          },
+          {
+            "id": "t7",
+            "tool": "propose_chart",
+            "label": "Chart: Which products generate the highest revenue?",
+            "state": "end",
+            "summary": "Chart added",
+            "ms": 0,
+            "error": false
+          },
+          {
+            "id": "t8",
+            "tool": "propose_chart",
+            "label": "Chart: How does revenue compare across sales regions?",
+            "state": "end",
+            "summary": "Chart added",
+            "ms": 0,
+            "error": false
+          }
+        ],
+        "charts": [
+          {
+            "id": "chart-t7",
+            "type": "bar",
+            "title": "Which products generate the highest revenue?",
+            "source": "t3",
+            "sourceLabel": "Revenue, Net Profit, Units Sold, Net Profit ÷ Revenue by Product",
+            "x": "Product",
+            "y": [
+              "Solar Lantern",
+              "Hydro Bottle",
+              "Summit Tent",
+              "Alpine Jacket",
+              "Trail Backpack"
+            ],
+            "format": "number",
+            "data": [
+              {
+                "Product": "Solar Lantern",
+                "Solar Lantern": 568524
+              },
+              {
+                "Product": "Hydro Bottle",
+                "Hydro Bottle": 1335740
+              },
+              {
+                "Product": "Summit Tent",
+                "Summit Tent": 1576426
+              },
+              {
+                "Product": "Alpine Jacket",
+                "Alpine Jacket": 1645381
+              },
+              {
+                "Product": "Trail Backpack",
+                "Trail Backpack": 1874628
+              }
+            ]
+          },
+          {
+            "id": "chart-t8",
+            "type": "bar",
+            "title": "How does revenue compare across sales regions?",
+            "source": "t4",
+            "sourceLabel": "Revenue, Net Profit, Net Profit ÷ Revenue, Average Customer Rating by Region",
+            "x": "Region",
+            "y": [
+              "East",
+              "South",
+              "North",
+              "West"
+            ],
+            "format": "number",
+            "data": [
+              {
+                "Region": "East",
+                "East": 1082190
+              },
+              {
+                "Region": "South",
+                "South": 1614709
+              },
+              {
+                "Region": "North",
+                "North": 1855112
+              },
+              {
+                "Region": "West",
+                "West": 2448688
+              }
+            ]
+          }
+        ],
+        "report": {
+          "headline": "Total sales reached €7.0M with net profit of €2.3M, driven by strong November peaks and a 134.6% monthly revenue expansion.",
+          "fallback": false,
+          "summary": "Between January 2025 and November 2026, cumulative revenue reached €7,000,699 with net profit of €2,320,595, reflecting a consistent 33.15% profit margin. Regional and product performance showed notable dispersion: the West led all territories with €2,448,688 in sales, while product margins ranged from 23.21% for Summit Tent to 40.97% for Hydro Bottle. Individual manager effectiveness could not be separated from regional geography due to a 1-to-1 mapping, and December 2026 figures were unavailable.",
+          "kpis": [
+            {
+              "label": "Total Revenue",
+              "value": 7000699,
+              "format": "currency",
+              "change": {
+                "value": 134.6,
+                "unit": "%",
+                "period": "2025-01→2026-11"
+              },
+              "evidence": [
+                "t1",
+                "t2"
+              ]
+            },
+            {
+              "label": "Net Profit",
+              "value": 2320595,
+              "format": "currency",
+              "evidence": [
+                "t1"
+              ]
+            },
+            {
+              "label": "Profit Margin",
+              "value": 0.3315,
+              "format": "percent",
+              "evidence": [
+                "t1"
+              ]
+            },
+            {
+              "label": "Marketing Spend",
+              "value": 1052261,
+              "format": "currency",
+              "evidence": [
+                "t1"
+              ]
+            }
+          ],
+          "insights": [
+            {
+              "title": "Pronounced Holiday Seasonality",
+              "body": "Monthly revenue expanded 134.6% from 202,623 in 2025-01 to 475,336 in 2026-11, with sharp seasonal spikes occurring every November (420,614 in 2025 and 475,336 in 2026).",
+              "kind": "trend",
+              "severity": "info",
+              "evidence": [
+                "t2"
+              ]
+            },
+            {
+              "title": "Product Margin Disparity",
+              "body": "Hydro Bottle delivered the highest profit margin at 0.4097, whereas Summit Tent produced the lowest margin at 0.2321 despite generating 1,576,426 in revenue.",
+              "kind": "comparison",
+              "severity": "watch",
+              "evidence": [
+                "t3"
+              ]
+            },
+            {
+              "title": "Top Revenue and Profit Contributors",
+              "body": "Trail Backpack generated the greatest revenue at 1,874,628 (14,532 units sold), while Alpine Jacket delivered the highest total net profit at 620,897.",
+              "kind": "comparison",
+              "severity": "info",
+              "evidence": [
+                "t3"
+              ]
+            },
+            {
+              "title": "Regional Sales Imbalance",
+              "body": "The West region led company performance with 2,448,688 in revenue and 807,562 in net profit, more than double East's revenue of 1,082,190.",
+              "kind": "comparison",
+              "severity": "info",
+              "evidence": [
+                "t4"
+              ]
+            },
+            {
+              "title": "Manager and Territory Collinearity",
+              "body": "Each region maps one-to-one to a single regional manager (such as West to R. Silva and East to K. Tanaka), meaning territory market dynamics cannot be statistically separated from manager performance.",
+              "kind": "quality",
+              "severity": "watch",
+              "evidence": [
+                "t4"
+              ]
+            }
+          ],
+          "recommendations": [
+            {
+              "text": "Review procurement costs and promotional discounts for Summit Tent to improve its 0.2321 margin toward the corporate benchmark of 0.3315.",
+              "evidence": [
+                "t1",
+                "t3"
+              ]
+            },
+            {
+              "text": "Prioritize marketing allocation toward Hydro Bottle and Alpine Jacket, which yield above-average margins of 0.4097 and 0.3774.",
+              "evidence": [
+                "t3"
+              ]
+            },
+            {
+              "text": "Identify and replicate successful West regional sales practices (2,448,688 revenue) to bolster performance in the lagging East territory (1,082,190 revenue).",
+              "evidence": [
+                "t4"
+              ]
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-t7",
+              "type": "bar",
+              "title": "Which products generate the highest revenue?",
+              "source": "t3",
+              "sourceLabel": "Revenue, Net Profit, Units Sold, Net Profit ÷ Revenue by Product",
+              "x": "Product",
+              "y": [
+                "Solar Lantern",
+                "Hydro Bottle",
+                "Summit Tent",
+                "Alpine Jacket",
+                "Trail Backpack"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Product": "Solar Lantern",
+                  "Solar Lantern": 568524
+                },
+                {
+                  "Product": "Hydro Bottle",
+                  "Hydro Bottle": 1335740
+                },
+                {
+                  "Product": "Summit Tent",
+                  "Summit Tent": 1576426
+                },
+                {
+                  "Product": "Alpine Jacket",
+                  "Alpine Jacket": 1645381
+                },
+                {
+                  "Product": "Trail Backpack",
+                  "Trail Backpack": 1874628
+                }
+              ]
+            },
+            {
+              "id": "chart-t8",
+              "type": "bar",
+              "title": "How does revenue compare across sales regions?",
+              "source": "t4",
+              "sourceLabel": "Revenue, Net Profit, Net Profit ÷ Revenue, Average Customer Rating by Region",
+              "x": "Region",
+              "y": [
+                "East",
+                "South",
+                "North",
+                "West"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Region": "East",
+                  "East": 1082190
+                },
+                {
+                  "Region": "South",
+                  "South": 1614709
+                },
+                {
+                  "Region": "North",
+                  "North": 1855112
+                },
+                {
+                  "Region": "West",
+                  "West": 2448688
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "id": "t1",
+              "label": "Revenue, Net Profit, Marketing Spend, Net Profit ÷ Revenue (overall)"
+            },
+            {
+              "id": "t2",
+              "label": "Revenue by month"
+            },
+            {
+              "id": "t3",
+              "label": "Revenue, Net Profit, Units Sold, Net Profit ÷ Revenue by Product"
+            },
+            {
+              "id": "t4",
+              "label": "Revenue, Net Profit, Net Profit ÷ Revenue, Average Customer Rating by Region"
+            }
+          ]
+        },
+        "toolCalls": 8,
+        "suggestions": [
+          "Which product generates the highest net profit?",
+          "How do profit margins compare across regions?",
+          "Which product has the lowest customer rating?"
+        ]
+      },
+      "answers": [
+        {
+          "question": "Which product generates the highest net profit?",
+          "steps": [
+            {
+              "id": "c1.1",
+              "tool": "aggregate",
+              "label": "aggregate",
+              "state": "end",
+              "summary": "sortBy must be one of: Product, Net Profit, Revenue, Net Profit ÷ Revenue.",
+              "ms": 1,
+              "error": true
+            },
+            {
+              "id": "c1.2",
+              "tool": "aggregate",
+              "label": "Net Profit, Revenue, Net Profit ÷ Revenue by Product",
+              "state": "end",
+              "summary": "5 groups",
+              "ms": 1,
+              "error": false
+            },
+            {
+              "id": "c1.3",
+              "tool": "propose_chart",
+              "label": "Chart: Which product generates the highest net profit?",
+              "state": "end",
+              "summary": "Chart added",
+              "ms": 1,
+              "error": false
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-c1.3",
+              "type": "bar",
+              "title": "Which product generates the highest net profit?",
+              "source": "c1.2",
+              "sourceLabel": "Net Profit, Revenue, Net Profit ÷ Revenue by Product",
+              "x": "Product",
+              "y": [
+                "Net Profit"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Product": "Alpine Jacket",
+                  "Net Profit": 620897
+                },
+                {
+                  "Product": "Trail Backpack",
+                  "Net Profit": 618017
+                },
+                {
+                  "Product": "Hydro Bottle",
+                  "Net Profit": 547241
+                },
+                {
+                  "Product": "Summit Tent",
+                  "Net Profit": 365843
+                },
+                {
+                  "Product": "Solar Lantern",
+                  "Net Profit": 168597
+                }
+              ]
+            }
+          ],
+          "text": "**Alpine Jacket** generates the highest total net profit at **€620,897** (37.74% profit margin on €1,645,381 revenue), closely followed by **Trail Backpack**.\n\n### Net Profit by Product\n\n1. **Alpine Jacket**: €620,897 (Revenue: €1,645,381 | Margin: 37.74%)\n2. **Trail Backpack**: €618,017 (Revenue: €1,874,628 | Margin: 32.97%)\n3. **Hydro Bottle**: €547,241 (Revenue: €1,335,740 | Margin: 40.97%)\n4. **Summit Tent**: €365,843 (Revenue: €1,576,426 | Margin: 23.21%)\n5. **Solar Lantern**: €168,597 (Revenue: €568,524 | Margin: 29.66%)\n\nWhile Trail Backpack generated the most top-line revenue (€1.87M), Alpine Jacket's higher profit margin enabled it to yield the largest net profit overall. Hydro Bottle achieved the highest profit margin (40.97%), but lower total revenue kept its net profit in third place.",
+          "sources": [
+            {
+              "id": "c1.2",
+              "label": "Net Profit, Revenue, Net Profit ÷ Revenue by Product"
+            }
+          ],
+          "suggestions": [
+            "Which region generates the most net profit?",
+            "Which product has the highest customer rating?",
+            "Which product sold the most units?"
+          ],
+          "toolCalls": 3
+        },
+        {
+          "question": "How do profit margins compare across regions?",
+          "steps": [
+            {
+              "id": "c2.1",
+              "tool": "aggregate",
+              "label": "aggregate",
+              "state": "end",
+              "summary": "sortBy must be one of: Region, Net Profit ÷ Revenue, Net Profit, Revenue, Average Profit Margin.",
+              "ms": 2,
+              "error": true
+            },
+            {
+              "id": "c2.2",
+              "tool": "aggregate",
+              "label": "Net Profit ÷ Revenue, Net Profit, Revenue, Average Profit Margin by Region",
+              "state": "end",
+              "summary": "4 groups",
+              "ms": 1,
+              "error": false
+            },
+            {
+              "id": "c2.3",
+              "tool": "propose_chart",
+              "label": "Chart: Profit margin by region",
+              "state": "end",
+              "summary": "Chart added",
+              "ms": 0,
+              "error": false
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-c2.3",
+              "type": "bar",
+              "title": "Profit margin by region",
+              "source": "c2.2",
+              "sourceLabel": "Net Profit ÷ Revenue, Net Profit, Revenue, Average Profit Margin by Region",
+              "x": "Region",
+              "y": [
+                "East",
+                "South",
+                "North",
+                "West"
+              ],
+              "format": "percent",
+              "data": [
+                {
+                  "Region": "East",
+                  "East": 0.3363
+                },
+                {
+                  "Region": "South",
+                  "South": 0.3318
+                },
+                {
+                  "Region": "North",
+                  "North": 0.3306
+                },
+                {
+                  "Region": "West",
+                  "West": 0.3298
+                }
+              ]
+            }
+          ],
+          "text": "Profit margins are remarkably consistent across all four regions, differing by less than one percentage point:\n\n* **East** (K. Tanaka): **33.63%** (€363,990 net profit on €1,082,190 revenue)\n* **South** (L. Moreau): **33.18%** (€535,731 net profit on €1,614,709 revenue)\n* **North** (A. Novak): **33.06%** (€613,312 net profit on €1,855,112 revenue)\n* **West** (R. Silva): **32.98%** (€807,562 net profit on €2,448,688 revenue)\n\nWhile the West generated over double the revenue and profit of the East, the East achieved the highest overall margin. Note that each region maps 1-to-1 with a regional manager, so geographic performance cannot be separated from manager performance.",
+          "sources": [
+            {
+              "id": "c2.2",
+              "label": "Net Profit ÷ Revenue, Net Profit, Revenue, Average Profit Margin by Region"
+            }
+          ],
+          "suggestions": [
+            "Which product has the highest profit margin?",
+            "How does marketing spend differ by region?",
+            "How do customer ratings compare across regions?"
+          ],
+          "toolCalls": 3
+        },
+        {
+          "question": "Which product has the lowest customer rating?",
+          "steps": [
+            {
+              "id": "c3.1",
+              "tool": "aggregate",
+              "label": "aggregate",
+              "state": "end",
+              "summary": "sortBy must be one of: Product, Average Customer Rating, Min Customer Rating, Median Customer Rating, Rows.",
+              "ms": 1,
+              "error": true
+            },
+            {
+              "id": "c3.2",
+              "tool": "aggregate",
+              "label": "Average Customer Rating, Min Customer Rating, Median Customer Rating, Rows by Product",
+              "state": "end",
+              "summary": "5 groups",
+              "ms": 14,
+              "error": false
+            },
+            {
+              "id": "c3.3",
+              "tool": "propose_chart",
+              "label": "Chart: Average Customer Rating by Product",
+              "state": "end",
+              "summary": "Chart added",
+              "ms": 0,
+              "error": false
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-c3.3",
+              "type": "bar",
+              "title": "Average Customer Rating by Product",
+              "source": "c3.2",
+              "sourceLabel": "Average Customer Rating, Min Customer Rating, Median Customer Rating, Rows by Product",
+              "x": "Product",
+              "y": [
+                "Average Customer Rating"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Product": "Summit Tent",
+                  "Average Customer Rating": 4.1369
+                },
+                {
+                  "Product": "Trail Backpack",
+                  "Average Customer Rating": 4.2151
+                },
+                {
+                  "Product": "Solar Lantern",
+                  "Average Customer Rating": 4.2487
+                },
+                {
+                  "Product": "Hydro Bottle",
+                  "Average Customer Rating": 4.2624
+                },
+                {
+                  "Product": "Alpine Jacket",
+                  "Average Customer Rating": 4.2881
+                }
+              ]
+            }
+          ],
+          "text": "**Summit Tent** has the lowest customer rating across products:\n\n* **Average Rating:** **4.14** (vs. 4.22 for Trail Backpack, 4.25 for Solar Lantern, 4.26 for Hydro Bottle, and 4.29 for Alpine Jacket)\n* **Minimum Rating:** **3.1** (all other products have a minimum rating of 3.6)\n* **Median Rating:** **4.20** (Trail Backpack has a slightly lower median at 4.15)\n\n*(Note: Customer Rating is missing in 33 of the 448 rows, or 7.4% of records).*",
+          "sources": [
+            {
+              "id": "c3.2",
+              "label": "Average Customer Rating, Min Customer Rating, Median Customer Rating, Rows by Product"
+            }
+          ],
+          "suggestions": [
+            "Which region has the lowest customer rating?",
+            "What are total sales and profit for Summit Tent?",
+            "Which product has the highest customer rating?"
+          ],
+          "toolCalls": 3
+        }
+      ]
+    },
+    "Marketing": {
+      "analysis": {
+        "steps": [
+          {
+            "id": "t1",
+            "tool": "aggregate",
+            "label": "Spend, Revenue Attributed, Conversions, Revenue Attributed ÷ Spend by Channel",
+            "state": "end",
+            "summary": "4 groups",
+            "ms": 0,
+            "error": false
+          },
+          {
+            "id": "t2",
+            "tool": "time_series",
+            "label": "Revenue Attributed by month",
+            "state": "end",
+            "summary": "23 periods",
+            "ms": 1,
+            "error": false
+          },
+          {
+            "id": "t3",
+            "tool": "time_series",
+            "label": "Spend by month",
+            "state": "end",
+            "summary": "23 periods",
+            "ms": 0,
+            "error": false
+          },
+          {
+            "id": "t4",
+            "tool": "aggregate",
+            "label": "Spend, Revenue Attributed, Conversions, Revenue Attributed ÷ Spend (overall)",
+            "state": "end",
+            "summary": "1 total",
+            "ms": 0,
+            "error": false
+          },
+          {
+            "id": "t5",
+            "tool": "aggregate",
+            "label": "Spend ÷ Conversions, Revenue Attributed ÷ Conversions, Clicks, Conversions ÷ Clicks by Channel",
+            "state": "end",
+            "summary": "4 groups",
+            "ms": 0,
+            "error": false
+          },
+          {
+            "id": "t6",
+            "tool": "time_series",
+            "label": "Revenue Attributed by year",
+            "state": "end",
+            "summary": "2 periods",
+            "ms": 1,
+            "error": false
+          },
+          {
+            "id": "t7",
+            "tool": "time_series",
+            "label": "Spend by year",
+            "state": "end",
+            "summary": "2 periods",
+            "ms": 0,
+            "error": false
+          },
+          {
+            "id": "t8",
+            "tool": "propose_chart",
+            "label": "Chart: Which marketing channels generate the highest spend and attributed revenue?",
+            "state": "end",
+            "summary": "Chart added",
+            "ms": 0,
+            "error": false
+          }
+        ],
+        "charts": [
+          {
+            "id": "chart-t8",
+            "type": "bar",
+            "title": "Which marketing channels generate the highest spend and attributed revenue?",
+            "source": "t1",
+            "sourceLabel": "Spend, Revenue Attributed, Conversions, Revenue Attributed ÷ Spend by Channel",
+            "x": "Channel",
+            "y": [
+              "Spend",
+              "Revenue Attributed"
+            ],
+            "format": "number",
+            "data": [
+              {
+                "Channel": "Affiliates",
+                "Spend": 96979,
+                "Revenue Attributed": 450028
+              },
+              {
+                "Channel": "Social",
+                "Spend": 194764,
+                "Revenue Attributed": 496178
+              },
+              {
+                "Channel": "Search",
+                "Spend": 255204,
+                "Revenue Attributed": 1096622
+              },
+              {
+                "Channel": "Email",
+                "Spend": 40718,
+                "Revenue Attributed": 2024494
+              }
+            ]
+          }
+        ],
+        "report": {
+          "headline": "Email drives 49.7x ROAS and over $2M in revenue, while Social lags at 2.5x ROAS despite consuming $194,764 in spend.",
+          "fallback": false,
+          "summary": "Across 23 months, marketing generated $4,067,322 in revenue from $587,665 in spend, achieving an overall ROAS of 6.92x. Email produced nearly half of all attributed revenue with an exceptional 49.7x return, whereas Social yielded the lowest return at 2.55x. Due to the tool budget, channel-level monthly trends could not be evaluated.",
+          "kpis": [
+            {
+              "label": "Revenue Attributed",
+              "value": 4067322,
+              "format": "currency",
+              "change": {
+                "value": 60.2,
+                "unit": "%",
+                "period": "2025-01→2026-11"
+              },
+              "evidence": [
+                "t2",
+                "t4"
+              ]
+            },
+            {
+              "label": "Marketing Spend",
+              "value": 587665,
+              "format": "currency",
+              "change": {
+                "value": 84.6,
+                "unit": "%",
+                "period": "2025-01→2026-11"
+              },
+              "evidence": [
+                "t3",
+                "t4"
+              ]
+            },
+            {
+              "label": "Overall ROAS",
+              "value": 6.9212,
+              "format": "number",
+              "evidence": [
+                "t4"
+              ]
+            },
+            {
+              "label": "Conversions",
+              "value": 34199,
+              "format": "number",
+              "evidence": [
+                "t4"
+              ]
+            }
+          ],
+          "insights": [
+            {
+              "title": "Email drives outsized marketing efficiency",
+              "body": "Email generated 2,024,494 in revenue from 40,718 in spend (a 49.7199 ROAS ratio) with a cost per conversion of 2.4247 and a 0.0495 conversion rate.",
+              "kind": "comparison",
+              "severity": "info",
+              "evidence": [
+                "t1",
+                "t5"
+              ]
+            },
+            {
+              "title": "Social exhibits weak conversion efficiency",
+              "body": "Social accounted for 194,764 in spend but produced only 496,178 in revenue (2.5476 ROAS), burdened by a high cost per conversion of 46.1964 and a 0.0119 conversion rate.",
+              "kind": "comparison",
+              "severity": "risk",
+              "evidence": [
+                "t1",
+                "t5"
+              ]
+            },
+            {
+              "title": "Search absorbs the largest budget share",
+              "body": "Search was allocated 255,204 in spend—the highest of any channel—generating 1,096,622 in revenue and 9,318 conversions at a 27.3883 cost per conversion.",
+              "kind": "comparison",
+              "severity": "watch",
+              "evidence": [
+                "t1",
+                "t5"
+              ]
+            },
+            {
+              "title": "Monthly revenue and spend expanded steadily",
+              "body": "Monthly revenue grew 60.2% from 109,533 in 2025-01 to 175,423 in 2026-11, while monthly spend expanded 84.6% from 13,783 to 25,437.",
+              "kind": "trend",
+              "severity": "info",
+              "evidence": [
+                "t2",
+                "t3"
+              ]
+            },
+            {
+              "title": "Consistent revenue per conversion across channels",
+              "body": "Revenue attributed per conversion remained remarkably uniform across channels, spanning from 116.2262 for Affiliates to 120.5558 for Email.",
+              "kind": "comparison",
+              "severity": "info",
+              "evidence": [
+                "t5"
+              ]
+            }
+          ],
+          "recommendations": [
+            {
+              "text": "Shift paid media budget away from Social toward Email and Search to maximize total attributed revenue and marketing efficiency.",
+              "evidence": [
+                "t1",
+                "t5"
+              ]
+            },
+            {
+              "text": "Audit Social campaigns and landing page experiences to address the 0.0119 conversion rate and lower the 46.1964 cost per conversion.",
+              "evidence": [
+                "t5"
+              ]
+            },
+            {
+              "text": "Scale Email list growth initiatives to leverage its highly favorable 2.4247 cost per conversion and 49.7199 ROAS.",
+              "evidence": [
+                "t1",
+                "t5"
+              ]
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-t8",
+              "type": "bar",
+              "title": "Which marketing channels generate the highest spend and attributed revenue?",
+              "source": "t1",
+              "sourceLabel": "Spend, Revenue Attributed, Conversions, Revenue Attributed ÷ Spend by Channel",
+              "x": "Channel",
+              "y": [
+                "Spend",
+                "Revenue Attributed"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Channel": "Affiliates",
+                  "Spend": 96979,
+                  "Revenue Attributed": 450028
+                },
+                {
+                  "Channel": "Social",
+                  "Spend": 194764,
+                  "Revenue Attributed": 496178
+                },
+                {
+                  "Channel": "Search",
+                  "Spend": 255204,
+                  "Revenue Attributed": 1096622
+                },
+                {
+                  "Channel": "Email",
+                  "Spend": 40718,
+                  "Revenue Attributed": 2024494
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "id": "t2",
+              "label": "Revenue Attributed by month"
+            },
+            {
+              "id": "t4",
+              "label": "Spend, Revenue Attributed, Conversions, Revenue Attributed ÷ Spend (overall)"
+            },
+            {
+              "id": "t3",
+              "label": "Spend by month"
+            },
+            {
+              "id": "t1",
+              "label": "Spend, Revenue Attributed, Conversions, Revenue Attributed ÷ Spend by Channel"
+            },
+            {
+              "id": "t5",
+              "label": "Spend ÷ Conversions, Revenue Attributed ÷ Conversions, Clicks, Conversions ÷ Clicks by Channel"
+            }
+          ]
+        },
+        "toolCalls": 8,
+        "suggestions": [
+          "Which channel has the lowest cost per conversion?",
+          "How has total marketing spend trended over time?",
+          "Which month had the highest revenue attributed?"
+        ]
+      },
+      "answers": [
+        {
+          "question": "Which channel has the lowest cost per conversion?",
+          "steps": [
+            {
+              "id": "c1.1",
+              "tool": "aggregate",
+              "label": "aggregate",
+              "state": "end",
+              "summary": "sortBy must be one of: Channel, Spend ÷ Conversions, Average Cost per Conversion, Spend, Conversions.",
+              "ms": 1,
+              "error": true
+            },
+            {
+              "id": "c1.2",
+              "tool": "aggregate",
+              "label": "Spend ÷ Conversions, Average Cost per Conversion, Spend, Conversions by Channel",
+              "state": "end",
+              "summary": "4 groups",
+              "ms": 0,
+              "error": false
+            },
+            {
+              "id": "c1.3",
+              "tool": "propose_chart",
+              "label": "Chart: Cost per Conversion by Marketing Channel",
+              "state": "end",
+              "summary": "Chart added",
+              "ms": 0,
+              "error": false
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-c1.3",
+              "type": "bar",
+              "title": "Cost per Conversion by Marketing Channel",
+              "source": "c1.2",
+              "sourceLabel": "Spend ÷ Conversions, Average Cost per Conversion, Spend, Conversions by Channel",
+              "x": "Channel",
+              "y": [
+                "Average Cost per Conversion"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Channel": "Email",
+                  "Average Cost per Conversion": 2.4213
+                },
+                {
+                  "Channel": "Affiliates",
+                  "Average Cost per Conversion": 25.2278
+                },
+                {
+                  "Channel": "Search",
+                  "Average Cost per Conversion": 27.47
+                },
+                {
+                  "Channel": "Social",
+                  "Average Cost per Conversion": 46.4722
+                }
+              ]
+            }
+          ],
+          "text": "**Email** has by far the lowest cost per conversion at **$2.42** (spending $40,718 for 16,793 conversions; monthly average of $2.42).\n\n### Cost per Conversion by Channel:\n* **Email:** **$2.42** (average: $2.42)\n* **Affiliates:** **$25.05** (average: $25.23)\n* **Search:** **$27.39** (average: $27.47)\n* **Social:** **$46.20** (average: $46.47)\n\nEmail's acquisition cost is over 10× cheaper than the next most efficient channel (Affiliates) and roughly 19× lower than Social.",
+          "sources": [
+            {
+              "id": "c1.2",
+              "label": "Spend ÷ Conversions, Average Cost per Conversion, Spend, Conversions by Channel"
+            }
+          ],
+          "suggestions": [
+            "Which channel generated the most revenue?",
+            "What is the conversion rate for each channel?",
+            "Which channel had the highest total spend?"
+          ],
+          "toolCalls": 3
+        },
+        {
+          "question": "How has total marketing spend trended over time?",
+          "steps": [
+            {
+              "id": "c2.1",
+              "tool": "time_series",
+              "label": "Spend by month",
+              "state": "end",
+              "summary": "23 periods",
+              "ms": 0,
+              "error": false
+            },
+            {
+              "id": "c2.2",
+              "tool": "time_series",
+              "label": "Spend by quarter",
+              "state": "end",
+              "summary": "8 periods",
+              "ms": 0,
+              "error": false
+            },
+            {
+              "id": "c2.3",
+              "tool": "time_series",
+              "label": "Spend by year",
+              "state": "end",
+              "summary": "2 periods",
+              "ms": 0,
+              "error": false
+            },
+            {
+              "id": "c2.4",
+              "tool": "propose_chart",
+              "label": "propose_chart",
+              "state": "end",
+              "summary": "Invalid arguments: series: Invalid input: expected string, received null",
+              "ms": 0,
+              "error": true
+            }
+          ],
+          "charts": [],
+          "text": "Total marketing spend shows a net increase alongside strong mid-year seasonality across the 23-month period:\n\n* **Overall Growth**: Monthly spend rose **84.6%**, from **$13,783** in January 2025 to **$25,437** in November 2026.\n* **Summer Peaks**: Spend surges each spring and peaks in July:\n  * **2025**: Rose from $13,783 (Jan) to **$34,378** (Jul), pulling back in Q4 to end at $25,122 (Dec).\n  * **2026**: Reset to $15,854 (Jan) before climbing to the dataset high of **$36,902** (Jul), tapering to $25,437 by November.\n* **Quarterly Pattern**: Spend peaked in **Q3** each year (**$92,829** in 2025-Q3 and **$103,784** in 2026-Q3).\n* **Annual Spend**: Stood at **$285,419** in 2025 and **$302,246** through the first 11 months of 2026 (+5.9%).\n\n*Note: Due to the tool budget, channel-by-channel monthly spend trends could not be evaluated.*",
+          "sources": [
+            {
+              "id": "c2.1",
+              "label": "Spend by month"
+            },
+            {
+              "id": "c2.2",
+              "label": "Spend by quarter"
+            },
+            {
+              "id": "c2.3",
+              "label": "Spend by year"
+            }
+          ],
+          "suggestions": [
+            "How did monthly revenue trend over time?",
+            "Which channel accounted for the most spend?",
+            "Did conversions also peak in July?"
+          ],
+          "toolCalls": 4
+        },
+        {
+          "question": "Which month had the highest revenue attributed?",
+          "steps": [
+            {
+              "id": "c3.1",
+              "tool": "aggregate",
+              "label": "Revenue Attributed by Month",
+              "state": "end",
+              "summary": "23 groups",
+              "ms": 1,
+              "error": false
+            },
+            {
+              "id": "c3.2",
+              "tool": "get_rows",
+              "label": "Rows",
+              "state": "end",
+              "summary": "5 of 92 rows",
+              "ms": 5,
+              "error": false
+            },
+            {
+              "id": "c3.3",
+              "tool": "propose_chart",
+              "label": "Chart: Top 5 Months by Attributed Revenue",
+              "state": "end",
+              "summary": "Chart added",
+              "ms": 0,
+              "error": false
+            }
+          ],
+          "charts": [
+            {
+              "id": "chart-c3.3",
+              "type": "bar",
+              "title": "Top 5 Months by Attributed Revenue",
+              "source": "c3.1",
+              "sourceLabel": "Revenue Attributed by Month",
+              "x": "Month",
+              "y": [
+                "Revenue Attributed"
+              ],
+              "format": "number",
+              "data": [
+                {
+                  "Month": "2026-08-01",
+                  "Revenue Attributed": 256877
+                },
+                {
+                  "Month": "2026-07-01",
+                  "Revenue Attributed": 232404
+                },
+                {
+                  "Month": "2026-05-01",
+                  "Revenue Attributed": 221041
+                },
+                {
+                  "Month": "2025-07-01",
+                  "Revenue Attributed": 219347
+                },
+                {
+                  "Month": "2026-06-01",
+                  "Revenue Attributed": 217607
+                }
+              ]
+            }
+          ],
+          "text": "**August 2026** had the highest revenue attributed:\n\n- **Total across all channels:** **$256,877** (followed by July 2026 at $232,404 and May 2026 at $221,041).\n- **Single highest channel record:** **Email in August 2026**, which generated **$142,036** in attributed revenue from $2,845 in spend.",
+          "sources": [
+            {
+              "id": "c3.1",
+              "label": "Revenue Attributed by Month"
+            },
+            {
+              "id": "c3.2",
+              "label": "Rows"
+            }
+          ],
+          "suggestions": [
+            "What was total spend in August 2026?",
+            "Which month had the lowest attributed revenue?",
+            "Which channel had the highest conversions?"
+          ],
+          "toolCalls": 3
+        }
+      ]
+    }
+  }
+}
